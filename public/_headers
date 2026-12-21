@@ -1,7 +1,14 @@
+# frame-ancestors, not X-Frame-Options: that header cannot name another site, and
+# sending DENY as well would block the listed sites in any browser that honors it
+# over the policy.
+#
+# The last entry is for the portfolio's per-branch previews. A CSP wildcard must
+# be the whole first label, so it cannot be narrowed to `*-jackson-wearn`; only
+# Workers in this Cloudflare account can answer under that name.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors https://jacksonwearn.com https://www.jacksonwearn.com https://*.jacksonwearn.workers.dev
   Permissions-Policy: geolocation=(), camera=(), microphone=()
 
 /assets/*

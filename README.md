@@ -51,10 +51,14 @@ pull requests get preview deployments. Project settings:
 | Root directory   | `/`                                   |
 | Node version     | from `.node-version`                  |
 
-`public/_headers` is copied into `dist/` by Vite and sets the same caching and security
-headers `nginx.conf` sets, so both targets behave the same. Pages consumes it as config;
-nginx serves it as an inert text file. No `_redirects` file is needed — Pages already
-serves `index.html` for unmatched paths, matching `try_files ... /index.html` in nginx.
+`public/_headers` is copied into `dist/` by Vite. It sets the same `/assets/` caching as
+`nginx.conf`, plus security headers that only Pages sends: nginx serves the file as inert
+text. No `_redirects` file is needed — Pages already serves `index.html` for unmatched
+paths, matching `try_files ... /index.html` in nginx.
+
+Its `frame-ancestors` list names the only sites that may show the clock in a frame:
+`jacksonwearn.com`, `www.jacksonwearn.com`, and `*.jacksonwearn.workers.dev`, where that
+site's branch previews live.
 
 Preview the real edge runtime locally (`npm run preview` uses Vite and ignores
 `_headers`):
